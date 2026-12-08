@@ -8,22 +8,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg-ivory: #faf8f5;
       --bg-white: #ffffff;
-      --bg-charcoal: #16181d;
-      --bg-stone: #f2efe9;
+      --bg-charcoal: #15171c;
+      --bg-stone: #f1ede6;
       --bronze: #8c6d3f;
-      --bronze-dark: #6e542e;
-      --teal-deep: #0b4f4a;
-      --teal-mid: #127870;
+      --bronze-dark: #6b522c;
       --text-primary: #18181b;
       --text-secondary: #52525b;
       --text-muted: #71717a;
-      --border-hairline: #e4dfd7;
+      --border-hairline: #e3ddd3;
       --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -41,6 +39,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -67,13 +66,13 @@
       padding: 0 28px;
     }
 
-    /* ================= HEADER & MULTI-PAGE TABS ================= */
+    /* ================= HEADER & PAGE NAVIGATION ================= */
     header {
       position: sticky;
       top: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(250, 248, 245, 0.96);
+      background: rgba(250, 248, 245, 0.97);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
     }
@@ -85,7 +84,7 @@
       height: 82px;
     }
 
-    /* Bold Typographic Brand Wordmark (No Artificial Logo Graphic) */
+    /* Bold Typographic Brand Wordmark (No Artificial Graphic Logo) */
     .brand-title {
       font-size: 1.75rem;
       font-weight: 700;
@@ -99,14 +98,14 @@
       color: var(--bronze);
     }
 
-    .nav-tabs {
+    .nav-links {
       display: flex;
       list-style: none;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
-    .tab-btn {
+    .page-link {
       background: none;
       border: none;
       padding: 10px 16px;
@@ -121,7 +120,7 @@
       transition: var(--transition);
     }
 
-    .tab-btn::after {
+    .page-link::after {
       content: "";
       position: absolute;
       left: 16px;
@@ -130,32 +129,31 @@
       height: 2px;
       background: var(--bronze);
       transform: scaleX(0);
-      transform-origin: center;
       transition: transform 0.3s ease;
     }
 
-    .tab-btn:hover,
-    .tab-btn.active {
+    .page-link:hover,
+    .page-link.active {
       color: var(--text-primary);
     }
 
-    .tab-btn.active::after {
+    .page-link.active::after {
       transform: scaleX(1);
     }
 
-    .tab-btn.cta-tab {
+    .page-link.nav-cta {
       background: var(--bg-charcoal);
       color: var(--bg-white);
       margin-left: 10px;
       padding: 11px 22px;
     }
 
-    .tab-btn.cta-tab::after {
+    .page-link.nav-cta::after {
       display: none;
     }
 
-    .tab-btn.cta-tab:hover,
-    .tab-btn.cta-tab.active {
+    .page-link.nav-cta:hover,
+    .page-link.nav-cta.active {
       background: var(--bronze);
       color: var(--bg-white);
     }
@@ -169,34 +167,57 @@
       cursor: pointer;
     }
 
-    /* ================= PAGE VIEW CONTAINER & TRANSITIONS ================= */
+    /* ================= SEPARATE PAGES & LEFT/RIGHT SLIDE ANIMATIONS ================= */
     main {
       flex: 1;
     }
 
-    .page-view {
+    .page {
       display: none;
-      opacity: 0;
-      transform: translateY(18px);
     }
 
-    .page-view.active {
+    .page.active {
       display: block;
-      animation: pageReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes pageReveal {
+    /* Directional Slide Transitions on Every Page Switch */
+    .page.active .slide-from-left {
+      opacity: 0;
+      animation: enterFromLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page.active .slide-from-right {
+      opacity: 0;
+      animation: enterFromRight 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s !important; }
+    .delay-2 { animation-delay: 0.22s !important; }
+    .delay-3 { animation-delay: 0.34s !important; }
+
+    @keyframes enterFromLeft {
       from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateX(-55px);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0);
       }
     }
 
-    .page-section {
+    @keyframes enterFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(55px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .page-wrap {
       padding: 76px 0 96px;
     }
 
@@ -262,8 +283,8 @@
       color: var(--text-primary);
     }
 
-    /* ================= PAGE 1: HOME (INTERACTIVE HERO SLIDER) ================= */
-    .hero-slider {
+    /* ================= PAGE 1: HOME ================= */
+    .hero {
       position: relative;
       min-height: calc(100vh - 82px);
       background: var(--bg-charcoal);
@@ -271,45 +292,34 @@
       display: flex;
       align-items: center;
       overflow: hidden;
-      padding: 80px 0;
+      padding: 84px 0;
     }
 
-    .hero-slide-img {
+    .hero-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 0.9s ease, transform 6s ease;
+      opacity: 0.38;
+      animation: slowZoom 22s ease-in-out infinite alternate;
     }
 
-    .hero-slide-img.active {
-      opacity: 0.4;
-      transform: scale(1);
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
     }
 
-    .hero-overlay {
+    .hero-shade {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(16, 18, 22, 0.92) 0%, rgba(16, 18, 22, 0.62) 60%, rgba(16, 18, 22, 0.35) 100%);
+      background: linear-gradient(95deg, rgba(16, 18, 22, 0.93) 0%, rgba(16, 18, 22, 0.65) 60%, rgba(16, 18, 22, 0.35) 100%);
     }
 
-    .hero-inner {
+    .hero-content {
       position: relative;
       z-index: 2;
       width: 100%;
-    }
-
-    .hero-text-box {
-      max-width: 780px;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .hero-text-box.fading {
-      opacity: 0;
-      transform: translateY(10px);
     }
 
     .eyebrow {
@@ -321,142 +331,69 @@
       margin-bottom: 18px;
     }
 
-    .hero-inner h1 {
-      font-size: clamp(2.7rem, 5.2vw, 4.4rem);
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+      max-width: 800px;
       margin-bottom: 22px;
     }
 
-    .hero-inner p {
-      font-size: 1.06rem;
+    .hero p {
+      font-size: 1.08rem;
       color: #e4e4e7;
       max-width: 640px;
-      margin-bottom: 36px;
+      margin-bottom: 38px;
       font-weight: 300;
     }
 
-    .hero-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-top: 56px;
-      padding-top: 28px;
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 64px;
+      padding-top: 30px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .hero-metrics-mini {
-      display: flex;
-      gap: 40px;
-      flex-wrap: wrap;
-    }
-
-    .hero-metrics-mini div strong {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
+    .hero-stats h3 {
+      font-size: 1.9rem;
       color: #dfd0b8;
+      margin-bottom: 4px;
     }
 
-    .hero-metrics-mini div span {
-      font-size: 0.82rem;
+    .hero-stats span {
+      font-size: 0.85rem;
       color: #d4d4d8;
+      font-weight: 300;
     }
 
-    .slider-arrows {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .arrow-btn {
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--bg-white);
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .arrow-btn:hover {
-      background: var(--bronze);
-      border-color: var(--bronze);
-    }
-
-    /* ================= PAGE 2: ABOUT US (INTERACTIVE JOURNEY SWITCHER) ================= */
+    /* ================= PAGE 2: ABOUT US ================= */
     .about-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 56px;
+      gap: 60px;
       align-items: center;
-      margin-bottom: 64px;
+      margin-bottom: 72px;
     }
 
-    .stage-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .stage-pill {
-      padding: 9px 18px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-white);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .stage-pill.active,
-    .stage-pill:hover {
-      background: var(--bg-charcoal);
-      color: var(--bg-white);
-      border-color: var(--bg-charcoal);
-    }
-
-    .stage-content-box {
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .stage-content-box.fading {
-      opacity: 0;
-      transform: translateX(-8px);
-    }
-
-    .stage-content-box h3 {
-      font-size: 1.85rem;
-      margin-bottom: 14px;
-    }
-
-    .stage-content-box p {
+    .about-copy p {
       color: var(--text-secondary);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      font-size: 1.02rem;
     }
 
-    .about-photo-card {
+    .about-photo-frame {
       border: 1px solid var(--border-hairline);
       background: var(--bg-white);
       padding: 14px;
-      overflow: hidden;
     }
 
-    .about-photo-card img {
+    .about-photo-frame img {
       width: 100%;
-      height: 410px;
+      height: 420px;
       object-fit: cover;
-      transition: opacity 0.45s ease, transform 0.6s ease;
     }
 
-    .about-photo-card:hover img {
-      transform: scale(1.03);
-    }
-
-    .photo-meta {
+    .photo-caption {
       padding-top: 12px;
       display: flex;
       justify-content: space-between;
@@ -466,7 +403,7 @@
       color: var(--text-muted);
     }
 
-    .pillars-bar {
+    .pillars-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--border-hairline);
@@ -474,24 +411,23 @@
       background: var(--bg-white);
     }
 
-    .pillar-box {
-      padding: 32px 26px;
+    .pillar-cell {
+      padding: 34px 26px;
       border-right: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
       transition: var(--transition);
     }
 
-    .pillar-box:hover {
+    .pillar-cell:hover {
       background: var(--bg-stone);
     }
 
-    .pillar-box h4 {
-      font-family: 'Cormorant Garamond', serif;
+    .pillar-cell h3 {
       font-size: 1.4rem;
       margin-bottom: 10px;
     }
 
-    .pillar-box p {
+    .pillar-cell p {
       font-size: 0.9rem;
       color: var(--text-secondary);
     }
@@ -578,174 +514,148 @@
       color: var(--text-muted);
     }
 
-    /* ================= PAGE 4: SHREESH ARENA (CUSTOM COMING SOON TOWER ARTWORK) ================= */
-    .arena-showcase {
+    /* ================= PAGE 4: SHREESH ARENA (ORIGINAL ARCHITECTURAL COMING SOON PRESENTATION) ================= */
+    .project-showcase {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       border: 1px solid var(--border-hairline);
       background: var(--bg-white);
     }
 
-    /* Architectural Teal Tower Graphic Inspired by User Reference */
-    .arena-graphic-panel {
+    .project-teaser-panel {
       position: relative;
       min-height: 500px;
-      background: linear-gradient(180deg, #009c8c 0%, #00796d 55%, #044a44 100%);
+      background: #17181d;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 32px;
+      padding: 36px;
     }
 
-    .towers-svg {
+    /* Architectural Line-Art Elevation + Soft Site Atmosphere */
+    .project-teaser-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      transition: transform 0.8s ease;
+      object-fit: cover;
+      opacity: 0.24;
+      filter: grayscale(100%) contrast(115%);
     }
 
-    .arena-graphic-panel:hover .towers-svg {
-      transform: scale(1.04);
-    }
-
-    .coming-soon-bracket-box {
+    .architectural-plaque {
       position: relative;
       z-index: 2;
-      text-align: center;
-      padding: 28px 34px;
-      max-width: 440px;
       width: 100%;
-      background: rgba(4, 46, 42, 0.35);
-      backdrop-filter: blur(2px);
+      max-width: 440px;
+      border: 1px solid rgba(223, 208, 184, 0.45);
+      padding: 44px 32px;
+      text-align: center;
+      background: rgba(21, 23, 28, 0.82);
+      backdrop-filter: blur(6px);
     }
 
-    /* Corner Brackets Matching Reference Image */
-    .coming-soon-bracket-box::before,
-    .coming-soon-bracket-box::after {
+    .architectural-plaque::before {
       content: "";
       position: absolute;
-      left: 12px;
-      right: 12px;
-      height: 18px;
-      border-left: 2px solid rgba(255, 255, 255, 0.85);
-      border-right: 2px solid rgba(255, 255, 255, 0.85);
+      inset: 8px;
+      border: 1px solid rgba(223, 208, 184, 0.22);
+      pointer-events: none;
     }
 
-    .coming-soon-bracket-box::before {
-      top: 14px;
-      border-top: 2px solid rgba(255, 255, 255, 0.85);
+    .plaque-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #dfd0b8;
+      margin-bottom: 14px;
+      display: block;
     }
 
-    .coming-soon-bracket-box::after {
-      bottom: 14px;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.85);
-    }
-
-    .cs-top-text {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.35rem;
+    .plaque-main {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.3rem, 4.2vw, 3.2rem);
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 5px;
       color: #ffffff;
       text-transform: uppercase;
-      background: rgba(6, 78, 71, 0.85);
-      padding: 0 14px;
-      display: inline-block;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      margin: 10px 0 14px;
+      line-height: 1.1;
     }
 
-    .cs-main-text {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.6rem, 5vw, 3.8rem);
-      font-weight: 700;
-      letter-spacing: 3px;
-      line-height: 1.08;
-      color: #ffffff;
+    .plaque-divider {
+      width: 64px;
+      height: 1px;
+      background: var(--bronze);
+      margin: 0 auto 16px;
+    }
+
+    .plaque-sub {
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin: 6px 0;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      color: #d4d4d8;
     }
 
-    .cs-bottom-text {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 500;
-      letter-spacing: 3px;
-      color: #ffffff;
-      text-transform: uppercase;
-      background: rgba(6, 78, 71, 0.85);
-      padding: 0 14px;
-      display: inline-block;
-      margin-top: 6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .arena-details {
-      padding: 48px 44px;
+    .project-details {
+      padding: 52px 46px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    .arena-partner {
+    .project-partner {
       font-size: 0.8rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--bronze);
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .arena-details h3 {
-      font-size: 2.5rem;
+    .project-details h3 {
+      font-size: 2.6rem;
       margin-bottom: 6px;
     }
 
-    .arena-loc {
+    .project-loc {
       font-size: 0.95rem;
       color: var(--text-muted);
       margin-bottom: 24px;
-      padding-bottom: 18px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border-hairline);
     }
 
-    .sub-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .sub-tab-btn {
-      padding: 8px 14px;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-ivory);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .sub-tab-btn.active {
-      background: var(--teal-deep);
-      color: var(--bg-white);
-      border-color: var(--teal-deep);
-    }
-
-    .sub-tab-panel {
-      min-height: 135px;
+    .project-details p {
       color: var(--text-secondary);
-      font-size: 0.98rem;
+      font-size: 1rem;
       margin-bottom: 28px;
-      animation: fadeText 0.35s ease;
     }
 
-    @keyframes fadeText {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .project-highlights {
+      list-style: none;
+      margin-bottom: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
+
+    .project-highlights li {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .project-highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 1px;
+      background: var(--bronze);
     }
 
     /* ================= PAGE 5: FAQs ================= */
@@ -796,7 +706,7 @@
       font-size: 0.96rem;
     }
 
-    /* ================= PAGE 6: DUAL FORMS & CONTACT ================= */
+    /* ================= PAGE 6: INQUIRE & VENDORS ================= */
     .dual-forms {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -945,7 +855,7 @@
     @media (max-width: 992px) {
       .about-grid,
       .founder-banner,
-      .arena-showcase,
+      .project-showcase,
       .dual-forms,
       .footer-layout {
         grid-template-columns: 1fr;
@@ -957,7 +867,7 @@
         padding-bottom: 14px;
       }
 
-      .pillars-bar {
+      .pillars-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -967,7 +877,7 @@
     }
 
     @media (max-width: 768px) {
-      .nav-tabs {
+      .nav-links {
         display: none;
         flex-direction: column;
         position: absolute;
@@ -980,7 +890,7 @@
         gap: 12px;
       }
 
-      .nav-tabs.open {
+      .nav-links.open {
         display: flex;
       }
 
@@ -988,11 +898,13 @@
         display: block;
       }
 
-      .pillars-bar {
+      .hero-stats,
+      .pillars-grid,
+      .project-highlights {
         grid-template-columns: 1fr;
       }
 
-      .arena-details,
+      .project-details,
       .form-panel {
         padding: 30px 22px;
       }
@@ -1001,137 +913,126 @@
 </head>
 <body>
 
-  <!-- TOP NAVIGATION WITH DEDICATED PAGE TABS -->
+  <!-- TOP NAVIGATION (SEPARATE PAGES) -->
   <header>
     <div class="container nav-bar">
-      <div class="brand-title" onclick="switchPage('home')">M.R <span>GROUP</span></div>
+      <div class="brand-title" onclick="openPage('home')">M.R <span>GROUP</span></div>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
-      <ul class="nav-tabs" id="navTabs">
-        <li><button class="tab-btn active" data-page="home" onclick="switchPage('home')">Home</button></li>
-        <li><button class="tab-btn" data-page="about" onclick="switchPage('about')">About Us</button></li>
-        <li><button class="tab-btn" data-page="promoters" onclick="switchPage('promoters')">Promoters</button></li>
-        <li><button class="tab-btn" data-page="projects" onclick="switchPage('projects')">Shreesh Arena</button></li>
-        <li><button class="tab-btn" data-page="faq" onclick="switchPage('faq')">FAQs</button></li>
-        <li><button class="tab-btn cta-tab" data-page="inquire" onclick="switchPage('inquire')">Inquire &amp; Vendors</button></li>
+      <ul class="nav-links" id="navLinks">
+        <li><button class="page-link active" data-target="home" onclick="openPage('home')">Home</button></li>
+        <li><button class="page-link" data-target="about" onclick="openPage('about')">About Us</button></li>
+        <li><button class="page-link" data-target="promoters" onclick="openPage('promoters')">Promoters</button></li>
+        <li><button class="page-link" data-target="projects" onclick="openPage('projects')">Shreesh Arena</button></li>
+        <li><button class="page-link" data-target="faq" onclick="openPage('faq')">FAQs</button></li>
+        <li><button class="page-link nav-cta" data-target="inquire" onclick="openPage('inquire')">Inquire &amp; Vendors</button></li>
       </ul>
     </div>
   </header>
 
   <main>
-    <!-- ==================== TAB 1: HOME PAGE ==================== -->
-    <section class="page-view active" id="page-home">
-      <div class="hero-slider">
-        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85" alt="Commercial Glass Architecture" class="hero-slide-img active" id="heroImg0" />
-        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=85" alt="Infrastructure Engineering Site" class="hero-slide-img" id="heroImg1" />
-        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=85" alt="Architectural Master Planning" class="hero-slide-img" id="heroImg2" />
-        <div class="hero-overlay"></div>
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85" alt="Commercial Glass Architecture" class="hero-bg" />
+        <div class="hero-shade"></div>
 
-        <div class="container hero-inner">
-          <div class="hero-text-box" id="heroTextBox">
-            <span class="eyebrow" id="heroEyebrow">Science Park, Ahmedabad &bull; Land &amp; Infrastructure</span>
-            <h1 id="heroTitle">Built on Land Legacy. Engineered for Tomorrow.</h1>
-            <p id="heroDesc">
+        <div class="container hero-content">
+          <div class="slide-from-left">
+            <span class="eyebrow">Science Park, Ahmedabad &bull; Land &amp; Infrastructure</span>
+            <h1>Built on Land Legacy. Engineered for Tomorrow.</h1>
+            <p>
               M.R GROUP brings decades of trusted land investment and commercial leasing heritage into landmark real estate development. Centered in Ahmedabad's high-growth Science Park corridor, we create enduring commercial infrastructure.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-              <button class="btn-solid" onclick="switchPage('projects')">Explore Shreesh Arena</button>
-              <button class="btn-ghost" onclick="switchPage('about')">Our Legacy &amp; Vision</button>
+              <button class="btn-solid" onclick="openPage('projects')">Explore Shreesh Arena</button>
+              <button class="btn-ghost" onclick="openPage('about')">About M.R GROUP</button>
             </div>
           </div>
 
-          <div class="hero-controls">
-            <div class="hero-metrics-mini">
-              <div>
-                <strong>Multi-Decade</strong>
-                <span>Gujarat Land &amp; Leasing Heritage</span>
-              </div>
-              <div>
-                <strong>Science Park</strong>
-                <span>Prime Ahmedabad Growth Corridor</span>
-              </div>
-              <div>
-                <strong>Shreesh Arena</strong>
-                <span>Upcoming Commercial Landmark</span>
-              </div>
+          <div class="hero-stats slide-from-right delay-1">
+            <div>
+              <h3>Multi-Decade</h3>
+              <span>Gujarat Land Investment &amp; Leasing Heritage</span>
             </div>
-
-            <div class="slider-arrows">
-              <button class="arrow-btn" onclick="changeHeroSlide(-1)" aria-label="Previous Slide">&#8592;</button>
-              <button class="arrow-btn" onclick="changeHeroSlide(1)" aria-label="Next Slide">&#8594;</button>
+            <div>
+              <h3>Science Park</h3>
+              <span>Prime Commercial Growth Hub in Ahmedabad</span>
+            </div>
+            <div>
+              <h3>Shreesh Arena</h3>
+              <span>Upcoming Commercial Landmark in Partnership</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: ABOUT US PAGE ==================== -->
-    <section class="page-view" id="page-about">
-      <div class="container page-section">
-        <span class="section-label">About M.R GROUP</span>
-        <h2 class="section-heading">From Land Stewardship to Commercial Infrastructure</h2>
-        <p class="section-lead">
-          Select each milestone below to explore how M.R GROUP evolved at Science Park, Hebatpur, Ahmedabad.
-        </p>
+    <!-- ==================== PAGE 2: ABOUT US ==================== -->
+    <section class="page" id="page-about">
+      <div class="container page-wrap">
+        <div class="slide-from-left">
+          <span class="section-label">About M.R GROUP</span>
+          <h2 class="section-heading">From Land Stewardship to Commercial Infrastructure</h2>
+          <p class="section-lead">
+            Headquartered at Downtown Science Park, Hebatpur, M.R GROUP unites decades of land stewardship with modern commercial real estate execution.
+          </p>
+        </div>
 
         <div class="about-grid">
-          <div>
-            <div class="stage-pills">
-              <button class="stage-pill active" onclick="selectAboutStage(0, this)">01. Land Investment Roots</button>
-              <button class="stage-pill" onclick="selectAboutStage(1, this)">02. Commercial Leasing</button>
-              <button class="stage-pill" onclick="selectAboutStage(2, this)">03. Infrastructure Development</button>
-            </div>
-
-            <div class="stage-content-box" id="stageContentBox">
-              <h3 id="stageTitle">Deep-Rooted Land Investment Heritage</h3>
-              <p id="stageP1">
-                Headquartered at Downtown Science Park, Hebatpur, M.R GROUP traces its origins to disciplined land acquisition across high-potential growth corridors in Gujarat.
-              </p>
-              <p id="stageP2">
-                Our deep local market understanding allows us to identify prime commercial parcels well ahead of urban expansion, ensuring clear titles and enduring value for every stakeholder.
-              </p>
-            </div>
+          <div class="about-copy slide-from-left delay-1">
+            <p>
+              <strong>M.R GROUP</strong> represents the natural evolution of a long-standing family enterprise in land acquisition and commercial leasing into full-scale real estate and infrastructure development in Ahmedabad.
+            </p>
+            <p>
+              As Science Park Road emerges as one of Ahmedabad's premier commercial corridors, our mission is to develop structured, high-visibility commercial spaces that deliver lasting operational and capital value for businesses and investors.
+            </p>
+            <p>
+              By uniting prime local land holdings with established execution partners—highlighted by our joint venture with Shreesh Group on <strong>Shreesh Arena</strong>—we stand for transparent dealings, disciplined planning, and architectural integrity.
+            </p>
           </div>
 
-          <div class="about-photo-card">
-            <img id="stagePhoto" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85" alt="M.R GROUP Land and Infrastructure" />
-            <div class="photo-meta">
-              <span id="stageCaptionLeft">Land Investment &amp; Master Planning</span>
+          <div class="about-photo-frame slide-from-right delay-1">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=85" alt="Commercial Infrastructure Site Engineering" />
+            <div class="photo-caption">
+              <span>Commercial Infrastructure &amp; Land Development</span>
               <span>Science Park, Ahmedabad</span>
             </div>
           </div>
         </div>
 
-        <div class="pillars-bar">
-          <div class="pillar-box">
-            <h4>Prime Land Bank</h4>
+        <div class="pillars-grid slide-from-left delay-2">
+          <div class="pillar-cell">
+            <h3>Prime Land Bank</h3>
             <p>Strategic land holdings along Science Park and Hebatpur's fastest-appreciating commercial corridor.</p>
           </div>
-          <div class="pillar-box">
-            <h4>Structural Discipline</h4>
+          <div class="pillar-cell">
+            <h3>Structural Discipline</h3>
             <p>Modern architectural layouts, robust engineering standards, and efficient commercial floor plates.</p>
           </div>
-          <div class="pillar-box">
-            <h4>Ethical Foundation</h4>
+          <div class="pillar-cell">
+            <h3>Ethical Foundation</h3>
             <p>Transparent documentation and honest commitments carried forward from our group's founder.</p>
           </div>
-          <div class="pillar-box">
-            <h4>Trusted Alliances</h4>
+          <div class="pillar-cell">
+            <h3>Trusted Alliances</h3>
             <p>Partnering with established developers like Shreesh Group to deliver landmark commercial projects.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: PROMOTERS PAGE ==================== -->
-    <section class="page-view" id="page-promoters">
-      <div class="container page-section">
-        <span class="section-label">Leadership &amp; Heritage</span>
-        <h2 class="section-heading">The Promoters of M.R GROUP</h2>
-        <p class="section-lead">
-          Guided by the enduring values of our pioneer, three brothers lead M.R GROUP's expansion into commercial land development in Ahmedabad.
-        </p>
+    <!-- ==================== PAGE 3: PROMOTERS ==================== -->
+    <section class="page" id="page-promoters">
+      <div class="container page-wrap">
+        <div class="slide-from-left">
+          <span class="section-label">Leadership &amp; Heritage</span>
+          <h2 class="section-heading">The Promoters of M.R GROUP</h2>
+          <p class="section-lead">
+            Guided by the enduring values of our pioneer, three brothers lead M.R GROUP's expansion into commercial land development in Ahmedabad.
+          </p>
+        </div>
 
-        <div class="founder-banner">
+        <div class="founder-banner slide-from-right delay-1">
           <div class="founder-left">
             <span>Group Pioneer</span>
             <h3>Shri Mohanbhai Ramubhai Bharwad</h3>
@@ -1142,7 +1043,7 @@
         </div>
 
         <div class="promoters-row">
-          <div class="promoter-card">
+          <div class="promoter-card slide-from-left delay-1">
             <div>
               <span class="tag">Promoter &bull; M.R GROUP</span>
               <h3>Baldevbhai Mohanbhai Bharwad</h3>
@@ -1153,7 +1054,7 @@
             <div class="foot">Strategy &amp; Land Assets</div>
           </div>
 
-          <div class="promoter-card">
+          <div class="promoter-card slide-from-left delay-2">
             <div>
               <span class="tag">Promoter &bull; M.R GROUP</span>
               <h3>Ranchhodbhai Mohanbhai Bharwad</h3>
@@ -1164,7 +1065,7 @@
             <div class="foot">Operations &amp; Execution</div>
           </div>
 
-          <div class="promoter-card">
+          <div class="promoter-card slide-from-left delay-3">
             <div>
               <span class="tag">Promoter &bull; M.R GROUP</span>
               <h3>Kanubhai Mohanbhai Bharwad</h3>
@@ -1178,109 +1079,69 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: PROJECTS (SHREESH ARENA) PAGE ==================== -->
-    <section class="page-view" id="page-projects">
-      <div class="container page-section">
-        <span class="section-label">Flagship Development</span>
-        <h2 class="section-heading">Shreesh Arena — Science Park</h2>
-        <p class="section-lead">
-          M.R GROUP's debut commercial real estate project in strategic partnership with Shreesh Group.
-        </p>
+    <!-- ==================== PAGE 4: SHREESH ARENA ==================== -->
+    <section class="page" id="page-projects">
+      <div class="container page-wrap">
+        <div class="slide-from-left">
+          <span class="section-label">Flagship Development</span>
+          <h2 class="section-heading">Shreesh Arena — Science Park</h2>
+          <p class="section-lead">
+            M.R GROUP's debut commercial real estate project in strategic partnership with Shreesh Group.
+          </p>
+        </div>
 
-        <div class="arena-showcase">
-          <!-- Custom Emerald-Teal Architectural Tower Graphic Matching Reference Image -->
-          <div class="arena-graphic-panel">
-            <svg class="towers-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#00a693" />
-                  <stop offset="100%" stop-color="#045952" />
-                </linearGradient>
-                <linearGradient id="bldgFront" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0a8f82" />
-                  <stop offset="100%" stop-color="#034842" />
-                </linearGradient>
-                <linearGradient id="bldgSide" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#034c46" />
-                  <stop offset="100%" stop-color="#012b28" />
-                </linearGradient>
-                <pattern id="winGrid" width="24" height="26" patternUnits="userSpaceOnUse">
-                  <rect x="4" y="4" width="14" height="16" fill="#033b36" opacity="0.55" />
-                </pattern>
-              </defs>
-
-              <rect width="600" height="600" fill="url(#skyGrad)" />
-
-              <!-- Back Center Tower -->
-              <polygon points="200,145 290,120 290,600 200,600" fill="url(#bldgSide)" />
-              <polygon points="290,120 375,150 375,600 290,600" fill="url(#bldgFront)" />
-              <polygon points="290,120 375,150 375,600 290,600" fill="url(#winGrid)" />
-
-              <!-- Right Tall Tower -->
-              <polygon points="435,85 535,55 535,600 435,600" fill="url(#bldgSide)" />
-              <polygon points="535,55 600,75 600,600 535,600" fill="url(#bldgFront)" />
-              <polygon points="435,85 535,55 535,600 435,600" fill="url(#winGrid)" />
-
-              <!-- Left Tower -->
-              <polygon points="0,245 95,215 95,600 0,600" fill="url(#bldgFront)" />
-              <polygon points="0,245 95,215 95,600 0,600" fill="url(#winGrid)" />
-              <polygon points="95,215 190,245 190,600 95,600" fill="url(#bldgSide)" />
-
-              <!-- Front Right Glass Tower -->
-              <polygon points="315,275 450,245 450,600 315,600" fill="url(#bldgFront)" />
-              <polygon points="315,275 450,245 450,600 315,600" fill="url(#winGrid)" />
-              <polygon points="450,245 515,275 515,600 450,600" fill="url(#bldgSide)" />
-
-              <!-- Front Lower Horizontal Podium -->
-              <polygon points="75,485 315,435 315,600 75,600" fill="#0d9b8d" />
-              <polygon points="75,485 315,435 315,600 75,600" fill="url(#winGrid)" />
-              <polygon points="315,435 395,465 395,600 315,600" fill="url(#bldgSide)" />
-            </svg>
-
-            <div class="coming-soon-bracket-box">
-              <div class="cs-top-text">STAY TUNED</div>
-              <div class="cs-main-text">COMING SOON</div>
-              <div class="cs-bottom-text">UNDER CONSTRUCTION</div>
+        <div class="project-showcase">
+          <!-- Architectural Coming Soon Plaque (Matches Site's Luxury Bronze & Charcoal Aesthetic) -->
+          <div class="project-teaser-panel slide-from-left delay-1">
+            <img
+              src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85"
+              alt="Architectural Masterplan Blueprint"
+              class="project-teaser-bg"
+            />
+            <div class="architectural-plaque">
+              <span class="plaque-kicker">Stay Tuned &bull; Pre-Launch Phase</span>
+              <div class="plaque-main">COMING SOON</div>
+              <div class="plaque-divider"></div>
+              <span class="plaque-sub">Under Development &bull; Science Park Road</span>
             </div>
           </div>
 
-          <!-- Interactive Project Tabs -->
-          <div class="arena-details">
-            <span class="arena-partner">In Partnership with Shreesh Group</span>
+          <div class="project-details slide-from-right delay-1">
+            <span class="project-partner">In Partnership with Shreesh Group</span>
             <h3>SHREESH ARENA</h3>
-            <div class="arena-loc">Science Park Road, Hebatpur, Ahmedabad</div>
+            <div class="project-loc">Science Park Road, Hebatpur, Ahmedabad</div>
 
-            <div class="sub-tabs">
-              <button class="sub-tab-btn active" onclick="selectArenaTab(0, this)">Project Overview</button>
-              <button class="sub-tab-btn" onclick="selectArenaTab(1, this)">Location Edge</button>
-              <button class="sub-tab-btn" onclick="selectArenaTab(2, this)">Joint Venture</button>
-            </div>
+            <p>
+              <strong>Shreesh Arena</strong> is a coming-soon commercial project at Science Park, Ahmedabad, developed by M.R GROUP in partnership with Shreesh Group. Planned as a modern commercial landmark, it offers high-visibility frontage and contemporary business infrastructure in one of Ahmedabad's fastest-growing commercial corridors.
+            </p>
 
-            <div class="sub-tab-panel" id="arenaTabPanel">
-              <p>
-                <strong>Shreesh Arena</strong> is a coming-soon commercial project at Science Park, Ahmedabad, developed by M.R GROUP in partnership with Shreesh Group. Currently in its pre-launch and construction phase, the project is envisioned as a contemporary commercial landmark for retail showrooms and corporate offices.
-              </p>
-            </div>
+            <ul class="project-highlights">
+              <li>Science Park Road Frontage</li>
+              <li>Retail Showrooms &amp; Offices</li>
+              <li>Joint Venture Execution</li>
+              <li>High-Growth Commercial Hub</li>
+            </ul>
 
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-              <button class="btn-solid" onclick="switchPage('inquire')">Register Early Interest</button>
-              <button class="btn-solid" style="background: var(--bg-charcoal); border-color: var(--bg-charcoal);" onclick="switchPage('faq')">Read FAQs</button>
+            <div>
+              <button class="btn-solid" onclick="openPage('inquire')">Register Early Interest</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 5: FAQs PAGE ==================== -->
-    <section class="page-view" id="page-faq">
-      <div class="container page-section">
-        <span class="section-label">Information Desk</span>
-        <h2 class="section-heading">Frequently Asked Questions</h2>
-        <p class="section-lead">
-          Common questions regarding M.R GROUP, our leadership legacy, and Shreesh Arena at Science Park.
-        </p>
+    <!-- ==================== PAGE 5: FAQs ==================== -->
+    <section class="page" id="page-faq">
+      <div class="container page-wrap">
+        <div class="slide-from-left">
+          <span class="section-label">Information Desk</span>
+          <h2 class="section-heading">Frequently Asked Questions</h2>
+          <p class="section-lead">
+            Common questions regarding M.R GROUP, our leadership legacy, and Shreesh Arena at Science Park.
+          </p>
+        </div>
 
-        <div class="faq-list">
+        <div class="faq-list slide-from-right delay-1">
           <div class="faq-row open">
             <button class="faq-trigger">
               <span>What is the legacy behind M.R GROUP?</span>
@@ -1312,7 +1173,7 @@
             </button>
             <div class="faq-panel">
               <p>
-                Click the "Inquire &amp; Vendors" tab in the top menu to submit the Project Inquiry Form, call +91 72840 13694, or visit our office at Downtown Science Park, Hebatpur, Ahmedabad.
+                Click the "Inquire &amp; Vendors" page in the top menu to submit the Project Inquiry Form, call +91 72840 13694, or visit our office at Downtown Science Park, Hebatpur, Ahmedabad.
               </p>
             </div>
           </div>
@@ -1324,7 +1185,7 @@
             </button>
             <div class="faq-panel">
               <p>
-                Civil contractors, material vendors, and infrastructure consultants can submit their company profile through the Vendor &amp; Contractor Registration Form under the "Inquire &amp; Vendors" tab.
+                Civil contractors, material vendors, and infrastructure consultants can submit their company profile through the Vendor &amp; Contractor Registration Form on the "Inquire &amp; Vendors" page.
               </p>
             </div>
           </div>
@@ -1332,17 +1193,19 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: INQUIRE & VENDOR REGISTRATION PAGE ==================== -->
-    <section class="page-view" id="page-inquire">
-      <div class="container page-section">
-        <span class="section-label">Direct Desk</span>
-        <h2 class="section-heading">Project Inquiries &amp; Vendor Registration</h2>
-        <p class="section-lead">
-          Office: Downtown Science Park, Hebatpur, Ahmedabad &bull; Phone: +91 72840 13694 &bull; Email: mrgroup358@gmail.com
-        </p>
+    <!-- ==================== PAGE 6: INQUIRE & VENDORS ==================== -->
+    <section class="page" id="page-inquire">
+      <div class="container page-wrap">
+        <div class="slide-from-left">
+          <span class="section-label">Direct Desk</span>
+          <h2 class="section-heading">Project Inquiries &amp; Vendor Registration</h2>
+          <p class="section-lead">
+            Office: Downtown Science Park, Hebatpur, Ahmedabad &bull; Phone: +91 72840 13694 &bull; Email: mrgroup358@gmail.com
+          </p>
+        </div>
 
         <div class="dual-forms">
-          <div class="form-panel">
+          <div class="form-panel slide-from-left delay-1">
             <h3>Project Inquiry Form</h3>
             <p>Register your interest for <strong>Shreesh Arena</strong> or land partnerships.</p>
             <form id="inquiryForm">
@@ -1377,7 +1240,7 @@
             </form>
           </div>
 
-          <div class="form-panel">
+          <div class="form-panel slide-from-right delay-1">
             <h3>Vendor &amp; Contractor Registration</h3>
             <p>Empanel your firm with M.R GROUP for civil works, materials, and infrastructure services.</p>
             <form id="vendorForm">
@@ -1431,12 +1294,12 @@
         <div>
           <div class="footer-heading">Pages</div>
           <ul class="footer-list">
-            <li><button onclick="switchPage('home')">Home</button></li>
-            <li><button onclick="switchPage('about')">About M.R GROUP</button></li>
-            <li><button onclick="switchPage('promoters')">Promoters</button></li>
-            <li><button onclick="switchPage('projects')">Shreesh Arena</button></li>
-            <li><button onclick="switchPage('faq')">FAQs</button></li>
-            <li><button onclick="switchPage('inquire')">Inquire &amp; Vendors</button></li>
+            <li><button onclick="openPage('home')">Home</button></li>
+            <li><button onclick="openPage('about')">About M.R GROUP</button></li>
+            <li><button onclick="openPage('promoters')">Promoters</button></li>
+            <li><button onclick="openPage('projects')">Shreesh Arena</button></li>
+            <li><button onclick="openPage('faq')">FAQs</button></li>
+            <li><button onclick="openPage('inquire')">Inquire &amp; Vendors</button></li>
           </ul>
         </div>
 
@@ -1458,135 +1321,33 @@
     </div>
   </footer>
 
-  <!-- INTERACTIVE PAGE & TRANSITION SCRIPTS -->
+  <!-- INTERACTIVE PAGE SWITCHING & FORM SCRIPTS -->
   <script>
-    // 1. Multi-Page Tab Switcher with Smooth Transition
-    function switchPage(pageId) {
-      document.querySelectorAll('.page-view').forEach(view => {
-        view.classList.remove('active');
+    function openPage(pageName) {
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
       });
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.page === pageId);
+      document.querySelectorAll('.page-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.target === pageName);
       });
 
-      const target = document.getElementById('page-' + pageId);
-      if (target) {
-        target.classList.add('active');
+      const nextPage = document.getElementById('page-' + pageName);
+      if (nextPage) {
+        // Trigger reflow so left/right slide animations replay cleanly every time
+        void nextPage.offsetWidth;
+        nextPage.classList.add('active');
       }
 
-      document.getElementById('navTabs').classList.remove('open');
+      document.getElementById('navLinks').classList.remove('open');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.getElementById('menuToggle').addEventListener('click', () => {
-      document.getElementById('navTabs').classList.toggle('open');
+      document.getElementById('navLinks').classList.toggle('open');
     });
 
-    // 2. Home Page Interactive Hero Photo & Text Transitions
-    const heroSlides = [
-      {
-        eyebrow: "Science Park, Ahmedabad • Land & Infrastructure",
-        title: "Built on Land Legacy. Engineered for Tomorrow.",
-        desc: "M.R GROUP brings decades of trusted land investment and commercial leasing heritage into landmark real estate development. Centered in Ahmedabad's high-growth Science Park corridor, we create enduring commercial infrastructure."
-      },
-      {
-        eyebrow: "Flagship Joint Venture • M.R GROUP × Shreesh Group",
-        title: "Introducing Shreesh Arena at Science Park Road.",
-        desc: "An upcoming commercial destination designed for forward-looking retail showrooms and corporate offices in one of Ahmedabad's fastest-appreciating business hubs."
-      },
-      {
-        eyebrow: "Three Generations of Ethical Stewardship",
-        title: "Grounded Values. Modern Commercial Vision.",
-        desc: "Carrying forward the pioneering principles of Shri Mohanbhai Ramubhai Bharwad into structured commercial real estate development across Hebatpur and Science Park."
-      }
-    ];
-
-    let currentHero = 0;
-    function changeHeroSlide(dir) {
-      const next = (currentHero + dir + heroSlides.length) % heroSlides.length;
-      const textBox = document.getElementById('heroTextBox');
-      textBox.classList.add('fading');
-
-      document.getElementById('heroImg' + currentHero).classList.remove('active');
-      document.getElementById('heroImg' + next).classList.add('active');
-
-      setTimeout(() => {
-        document.getElementById('heroEyebrow').textContent = heroSlides[next].eyebrow;
-        document.getElementById('heroTitle').textContent = heroSlides[next].title;
-        document.getElementById('heroDesc').textContent = heroSlides[next].desc;
-        textBox.classList.remove('fading');
-        currentHero = next;
-      }, 280);
-    }
-
-    // Auto-advance hero every 6.5 seconds when on Home page
-    setInterval(() => {
-      if (document.getElementById('page-home').classList.contains('active')) {
-        changeHeroSlide(1);
-      }
-    }, 6500);
-
-    // 3. About Us Interactive Milestone Switcher (Text + Photo Crossfade)
-    const aboutStages = [
-      {
-        title: "Deep-Rooted Land Investment Heritage",
-        p1: "Headquartered at Downtown Science Park, Hebatpur, M.R GROUP traces its origins to disciplined land acquisition across high-potential growth corridors in Gujarat.",
-        p2: "Our deep local market understanding allows us to identify prime commercial parcels well ahead of urban expansion, ensuring clear titles and enduring value for every stakeholder.",
-        img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85",
-        caption: "Land Investment & Master Planning"
-      },
-      {
-        title: "Established Commercial Land Leasing",
-        p1: "Building upon early land investments, M.R GROUP expanded into long-term land renting and commercial asset management, forming lasting relationships with enterprises across Ahmedabad.",
-        p2: "This operational experience shaped our understanding of what modern businesses need—accessible frontage, clear compliance, and dependable infrastructure.",
-        img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
-        caption: "Commercial Asset & Leasing Portfolio"
-      },
-      {
-        title: "Next-Generation Commercial Development",
-        p1: "Today, under the leadership of Baldevbhai, Ranchhodbhai, and Kanubhai Bharwad, M.R GROUP has entered active real estate development with Shreesh Arena on Science Park Road.",
-        p2: "In strategic partnership with Shreesh Group, we are transforming prime land holdings into landmark commercial destinations engineered for the future.",
-        img: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=85",
-        caption: "Active Commercial Infrastructure"
-      }
-    ];
-
-    function selectAboutStage(idx, btn) {
-      document.querySelectorAll('.stage-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-
-      const box = document.getElementById('stageContentBox');
-      const photo = document.getElementById('stagePhoto');
-      box.classList.add('fading');
-      photo.style.opacity = '0.25';
-
-      setTimeout(() => {
-        document.getElementById('stageTitle').textContent = aboutStages[idx].title;
-        document.getElementById('stageP1').textContent = aboutStages[idx].p1;
-        document.getElementById('stageP2').textContent = aboutStages[idx].p2;
-        document.getElementById('stageCaptionLeft').textContent = aboutStages[idx].caption;
-        photo.src = aboutStages[idx].img;
-        photo.style.opacity = '1';
-        box.classList.remove('fading');
-      }, 240);
-    }
-
-    // 4. Shreesh Arena Sub-Tabs
-    const arenaTabs = [
-      "<p><strong>Shreesh Arena</strong> is a coming-soon commercial project at Science Park, Ahmedabad, developed by M.R GROUP in partnership with Shreesh Group. Currently in its pre-launch and construction phase, the project is envisioned as a contemporary commercial landmark for retail showrooms and corporate offices.</p>",
-      "<p>Strategically positioned on <strong>Science Park Road, Hebatpur</strong>, Shreesh Arena benefits from rapid surrounding residential growth, strong daily visibility, and seamless arterial connectivity to SG Highway and SP Ring Road.</p>",
-      "<p>Executed as a joint venture between <strong>M.R GROUP</strong> and <strong>Shreesh Group</strong>, the development unites prime local land stewardship with proven commercial design and construction capabilities.</p>"
-    ];
-
-    function selectArenaTab(idx, btn) {
-      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const panel = document.getElementById('arenaTabPanel');
-      panel.innerHTML = arenaTabs[idx];
-    }
-
-    // 5. FAQ Accordion
+    // FAQ Accordion
     document.querySelectorAll('.faq-row').forEach(row => {
       const trigger = row.querySelector('.faq-trigger');
       const panel = row.querySelector('.faq-panel');
@@ -1604,7 +1365,7 @@
       });
     });
 
-    // 6. Forms
+    // Project Inquiry Submission
     document.getElementById('inquiryForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('clientName').value.trim();
@@ -1616,6 +1377,7 @@
       this.reset();
     });
 
+    // Vendor Registration Submission
     document.getElementById('vendorForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const firm = document.getElementById('firmName').value.trim();
