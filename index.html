@@ -6,7 +6,6 @@
   <title>M.R GROUP | Commercial Infrastructure &amp; Land Development — Ahmedabad</title>
   <meta name="description" content="M.R GROUP — Commercial real estate and infrastructure developers at Science Park, Hebatpur, Ahmedabad." />
 
-  <!-- Editorial Architectural Fonts: Cormorant Garamond + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -88,7 +87,6 @@
       height: 82px;
     }
 
-    /* Architectural Typographic Brand Wordmark (No Artificial Graphic Logo) */
     .brand-title {
       font-size: 1.75rem;
       font-weight: 700;
@@ -142,7 +140,7 @@
       cursor: pointer;
     }
 
-    /* ================= HERO WITH FULL-BLEED INFRASTRUCTURE PHOTO ================= */
+    /* ================= HERO ================= */
     .hero {
       position: relative;
       min-height: 92vh;
@@ -338,7 +336,6 @@
       justify-content: space-between;
     }
 
-    /* Clean Architectural Grid (No Numbered AI Boxes) */
     .strengths-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -464,7 +461,7 @@
       color: var(--text-muted);
     }
 
-    /* ================= FLAGSHIP PROJECT: SHREESH ARENA ================= */
+    /* ================= FLAGSHIP PROJECT: SHREESH ARENA (COMING SOON PANEL) ================= */
     .project-section {
       background: var(--bg-white);
     }
@@ -480,12 +477,18 @@
       position: relative;
       min-height: 480px;
       overflow: hidden;
+      background: #141417;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .project-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      opacity: 0.28;
+      filter: grayscale(40%);
       transition: transform 0.8s ease;
     }
 
@@ -493,16 +496,44 @@
       transform: scale(1.04);
     }
 
-    .project-status-pill {
+    .coming-soon-veil {
       position: absolute;
-      top: 24px;
-      left: 24px;
-      background: var(--bg-charcoal);
-      color: var(--bg-white);
-      padding: 8px 18px;
-      font-size: 0.75rem;
+      inset: 28px;
+      border: 1px solid rgba(223, 208, 184, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background: radial-gradient(circle at center, rgba(20, 20, 23, 0.55), rgba(20, 20, 23, 0.88));
+    }
+
+    .cs-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #dfd0b8;
+      margin-bottom: 14px;
+    }
+
+    .cs-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 6px;
+      color: #ffffff;
+      border-top: 1px solid rgba(223, 208, 184, 0.45);
+      border-bottom: 1px solid rgba(223, 208, 184, 0.45);
+      padding: 12px 24px;
+      margin-bottom: 16px;
+    }
+
+    .cs-sub {
+      font-size: 0.82rem;
       letter-spacing: 2px;
       text-transform: uppercase;
+      color: #d4d4d8;
     }
 
     .project-info {
@@ -841,7 +872,7 @@
     </div>
   </header>
 
-  <!-- 1. HERO SECTION WITH ARCHITECTURAL INFRASTRUCTURE PHOTO -->
+  <!-- 1. HERO SECTION -->
   <section class="hero" id="home">
     <img
       src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85"
@@ -899,8 +930,8 @@
 
         <div class="about-image-frame">
           <img
-            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85"
-            alt="Architectural Planning and Commercial Construction"
+            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=85"
+            alt="Infrastructure Site Engineering and Development"
           />
           <div class="image-caption">
             <span>Commercial Infrastructure &amp; Land Development</span>
@@ -930,7 +961,7 @@
     </div>
   </section>
 
-  <!-- PROMOTERS & LEADERSHIP LEGACY (WITHOUT ELDEST/SECOND/YOUNGEST LABELS) -->
+  <!-- PROMOTERS & LEADERSHIP LEGACY -->
   <section class="promoters-section" id="promoters">
     <div class="container">
       <span class="section-label">Leadership &amp; Heritage</span>
@@ -986,7 +1017,7 @@
     </div>
   </section>
 
-  <!-- 3. FLAGSHIP PROJECT SHOWCASE -->
+  <!-- 3. FLAGSHIP PROJECT SHOWCASE (COMING SOON VISUAL) -->
   <section class="project-section" id="projects">
     <div class="container">
       <span class="section-label">Flagship Development</span>
@@ -998,10 +1029,14 @@
       <div class="project-feature">
         <div class="project-photo-wrap">
           <img
-            src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=85"
-            alt="Shreesh Arena Commercial Building Concept at Science Park Ahmedabad"
+            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85"
+            alt="Architectural Blueprint and Upcoming Development Planning for Shreesh Arena"
           />
-          <span class="project-status-pill">Coming Soon</span>
+          <div class="coming-soon-veil">
+            <span class="cs-kicker">Upcoming Commercial Landmark</span>
+            <div class="cs-title">COMING SOON</div>
+            <div class="cs-sub">Science Park Road &bull; Hebatpur, Ahmedabad</div>
+          </div>
         </div>
 
         <div class="project-info">
@@ -1094,7 +1129,6 @@
       </p>
 
       <div class="dual-forms">
-        <!-- Project Inquiry Form -->
         <div class="form-panel">
           <h3>Project Inquiry</h3>
           <p>Register your interest for <strong>Shreesh Arena</strong> or land development collaborations.</p>
@@ -1130,7 +1164,6 @@
           </form>
         </div>
 
-        <!-- Vendor / Contractor Registration Form -->
         <div class="form-panel">
           <h3>Vendor &amp; Contractor Registration</h3>
           <p>Empanel your firm with M.R GROUP for civil works, building materials, and infrastructure services.</p>
@@ -1212,7 +1245,6 @@
 
   <!-- INTERACTIVE SCRIPTS -->
   <script>
-    // Mobile Menu
     const menuToggle = document.getElementById('menuToggle');
     const navMenu = document.getElementById('navMenu');
 
@@ -1224,7 +1256,6 @@
       item.addEventListener('click', () => navMenu.classList.remove('active'));
     });
 
-    // FAQ Accordion
     document.querySelectorAll('.faq-row').forEach(row => {
       const trigger = row.querySelector('.faq-trigger');
       const panel = row.querySelector('.faq-panel');
@@ -1242,7 +1273,6 @@
       });
     });
 
-    // Project Inquiry Submission
     document.getElementById('inquiryForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('clientName').value.trim();
@@ -1254,7 +1284,6 @@
       this.reset();
     });
 
-    // Vendor Registration Submission
     document.getElementById('vendorForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const firm = document.getElementById('firmName').value.trim();
