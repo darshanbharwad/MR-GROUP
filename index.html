@@ -86,7 +86,6 @@
       height: 82px;
     }
 
-    /* Bold Typographic Brand Wordmark (No Artificial Logo Graphic) */
     .brand-wordmark {
       font-size: 1.8rem;
       letter-spacing: 3px;
@@ -515,7 +514,7 @@
       color: var(--text-muted);
     }
 
-    /* ================= PAGE 4: SHREESH ARENA (OUTDOOR ROAD-VIEW RETAIL COMPLEX) ================= */
+    /* ================= PAGE 4: SHREESH ARENA ================= */
     .project-showcase {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -540,7 +539,47 @@
     .arena-visual-shade {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(20, 23, 29, 0.05) 0%, rgba(20, 23, 29, 0.35) 100%);
+      background: linear-gradient(180deg, rgba(20, 23, 29, 0.15) 0%, rgba(20, 23, 29, 0.72) 100%);
+    }
+
+    .arena-badge-top {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: var(--bg-slate);
+      color: #d6b887;
+      border: 1px solid var(--bronze);
+      padding: 8px 18px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .arena-caption-bottom {
+      position: absolute;
+      bottom: 26px;
+      left: 26px;
+      right: 26px;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .arena-caption-bottom span {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #d6b887;
+      margin-bottom: 4px;
+    }
+
+    .arena-caption-bottom strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
 
     .project-details {
@@ -1038,7 +1077,7 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 4: SHREESH ARENA (OUTDOOR ROAD-VIEW RETAIL COMPLEX) ==================== -->
+    <!-- ==================== PAGE 4: SHREESH ARENA ==================== -->
     <section class="page" id="page-projects">
       <div class="inner-header">
         <div class="container slide-from-left">
@@ -1052,13 +1091,17 @@
 
       <div class="container page-content">
         <div class="project-showcase">
-          <!-- Outdoor Road-View Commercial Retail Complex -->
           <div class="arena-visual-wrap slide-from-left delay-1">
             <img
-              src="shreesh-arena.jpg"
-              alt="Shreesh Arena Outdoor Street View Commercial Complex on SP Ring Road, Ahmedabad"
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85"
+              alt="Shreesh Arena Commercial Retail and Office Complex on SP Ring Road, Ahmedabad"
             />
             <div class="arena-visual-shade"></div>
+            <span class="arena-badge-top">Coming Soon &bull; Pre-Launch</span>
+            <div class="arena-caption-bottom">
+              <span>SP Ring Road &amp; Science Park Corridor, Ahmedabad</span>
+              <strong>Ground-Floor Retail Showrooms &amp; Commercial Spaces</strong>
+            </div>
           </div>
 
           <div class="project-details slide-from-right delay-1">
